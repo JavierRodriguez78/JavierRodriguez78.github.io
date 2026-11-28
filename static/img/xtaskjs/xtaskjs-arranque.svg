@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 660" width="760" height="660" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title id="t">Proceso de arranque de xTaskJS</title>
+  <desc id="d">Desde CreateApplication y kernel.boot, el kernel elige la fuente de la lista de ficheros (manifiesto precompilado, caché o escaneo completo), autoloadFiles filtra, descubre con workers, importa con semáforo y registra, y por último se registran los listeners en el ciclo de vida y se levanta el adaptador HTTP.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+  </defs>
+
+  <!-- fondo propio para que se lea igual en modo claro y oscuro -->
+  <rect x="0" y="0" width="760" height="660" rx="14" fill="#ffffff" stroke="#d0d7de"/>
+
+  <!-- 1. CreateApplication -->
+  <rect x="230" y="20" width="300" height="56" rx="10" fill="#e8f1fd" stroke="#2b6cb0" stroke-width="1.5"/>
+  <text x="380" y="43" text-anchor="middle" font-size="14" font-weight="700" fill="#1a202c">CreateApplication()</text>
+  <text x="380" y="62" text-anchor="middle" font-size="12" fill="#2d3748">ciclo de vida · validación global · Kernel</text>
+  <path d="M380,76 V98" stroke="#4a5568" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+
+  <!-- 2. kernel.boot -->
+  <rect x="200" y="100" width="360" height="56" rx="10" fill="#e8f1fd" stroke="#2b6cb0" stroke-width="1.5"/>
+  <text x="380" y="123" text-anchor="middle" font-size="14" font-weight="700" fill="#1a202c">kernel.boot()</text>
+  <text x="380" y="142" text-anchor="middle" font-size="12" fill="#2d3748">crea el Container · carpetas src, packages, common</text>
+
+  <!-- elección de fuente -->
+  <path d="M380,156 V172 H130 V188" stroke="#4a5568" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+  <text x="396" y="168" font-size="11" fill="#4a5568">elige la primera fuente válida de la lista</text>
+
+  <!-- fuentes -->
+  <rect x="30" y="190" width="200" height="84" rx="10" fill="#fff4d6" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="130" y="214" text-anchor="middle" font-size="13" font-weight="700" fill="#1a202c">1 · Manifiesto precompilado</text>
+  <text x="130" y="234" text-anchor="middle" font-size="10.5" fill="#2d3748">.xtask-manifest.prebuilt.json</text>
+  <text x="130" y="253" text-anchor="middle" font-size="11" fill="#2d3748">por defecto en production</text>
+
+  <rect x="280" y="190" width="200" height="84" rx="10" fill="#fff4d6" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="380" y="214" text-anchor="middle" font-size="13" font-weight="700" fill="#1a202c">2 · Caché del manifiesto</text>
+  <text x="380" y="234" text-anchor="middle" font-size="10.5" fill="#2d3748">.xtask-manifest.json</text>
+  <text x="380" y="253" text-anchor="middle" font-size="11" fill="#2d3748">si no hay precompilado</text>
+
+  <rect x="530" y="190" width="200" height="84" rx="10" fill="#fff4d6" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="630" y="214" text-anchor="middle" font-size="13" font-weight="700" fill="#1a202c">3 · Escaneo completo</text>
+  <text x="630" y="234" text-anchor="middle" font-size="11" fill="#2d3748">recorre las carpetas</text>
+  <text x="630" y="253" text-anchor="middle" font-size="11" fill="#2d3748">y escribe la caché</text>
+
+  <path d="M230,232 H278" stroke="#4a5568" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+  <text x="254" y="224" text-anchor="middle" font-size="10" fill="#4a5568">si falla</text>
+  <path d="M480,232 H528" stroke="#4a5568" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+  <text x="504" y="224" text-anchor="middle" font-size="10" fill="#4a5568">si falla</text>
+
+  <!-- convergen -->
+  <path d="M130,274 V296 H380" stroke="#4a5568" stroke-width="1.6" fill="none"/>
+  <path d="M630,274 V296 H380" stroke="#4a5568" stroke-width="1.6" fill="none"/>
+  <path d="M380,274 V314" stroke="#4a5568" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+  <text x="392" y="308" font-size="11" fill="#4a5568">lista de ficheros</text>
+
+  <!-- autoloadFiles -->
+  <rect x="20" y="316" width="720" height="150" rx="12" fill="#f7fafc" stroke="#a0aec0" stroke-width="1.5"/>
+  <text x="40" y="341" font-size="13" font-weight="700" fill="#1a202c">autoloadFiles(files)</text>
+
+  <rect x="34" y="352" width="158" height="96" rx="9" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+  <text x="113" y="377" text-anchor="middle" font-size="13" font-weight="700" fill="#1a202c">1 · Filtrar</text>
+  <text x="113" y="399" text-anchor="middle" font-size="11" fill="#2d3748">descarta .d.ts, index,</text>
+  <text x="113" y="415" text-anchor="middle" font-size="11" fill="#2d3748">app, main y tests</text>
+
+  <rect x="212" y="352" width="158" height="96" rx="9" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+  <text x="291" y="377" text-anchor="middle" font-size="13" font-weight="700" fill="#1a202c">2 · Descubrir</text>
+  <text x="291" y="399" text-anchor="middle" font-size="11" fill="#2d3748">worker threads leen el</text>
+  <text x="291" y="415" text-anchor="middle" font-size="11" fill="#2d3748">texto y buscan @Service…</text>
+  <text x="291" y="436" text-anchor="middle" font-size="10" fill="#4a5568">si fallan: lista completa</text>
+
+  <rect x="390" y="352" width="158" height="96" rx="9" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+  <text x="469" y="377" text-anchor="middle" font-size="13" font-weight="700" fill="#1a202c">3 · Importar</text>
+  <text x="469" y="399" text-anchor="middle" font-size="11" fill="#2d3748">en paralelo, con un</text>
+  <text x="469" y="415" text-anchor="middle" font-size="11" fill="#2d3748">semáforo (10 a la vez)</text>
+
+  <rect x="568" y="352" width="158" height="96" rx="9" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+  <text x="647" y="377" text-anchor="middle" font-size="13" font-weight="700" fill="#1a202c">4 · Registrar</text>
+  <text x="647" y="399" text-anchor="middle" font-size="11" fill="#2d3748">en orden, una a una,</text>
+  <text x="647" y="415" text-anchor="middle" font-size="11" fill="#2d3748">en el contenedor</text>
+
+  <path d="M192,400 H210" stroke="#4a5568" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+  <path d="M370,400 H388" stroke="#4a5568" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+  <path d="M548,400 H566" stroke="#4a5568" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+
+  <path d="M380,466 V488" stroke="#4a5568" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+
+  <!-- registerContainerInLifecycle -->
+  <rect x="200" y="490" width="360" height="56" rx="10" fill="#e8f1fd" stroke="#2b6cb0" stroke-width="1.5"/>
+  <text x="380" y="513" text-anchor="middle" font-size="14" font-weight="700" fill="#1a202c">registerContainerInLifecycle</text>
+  <text x="380" y="532" text-anchor="middle" font-size="12" fill="#2d3748">instancia controladores y handlers · registra rutas</text>
+
+  <!-- vigilante en desarrollo -->
+  <rect x="590" y="490" width="150" height="56" rx="10" fill="#ffffff" stroke="#718096" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <text x="665" y="513" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a202c">Solo en desarrollo</text>
+  <text x="665" y="531" text-anchor="middle" font-size="11" fill="#2d3748">recarga en caliente</text>
+
+  <path d="M380,546 V568" stroke="#4a5568" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+
+  <!-- adaptador -->
+  <rect x="200" y="570" width="360" height="56" rx="10" fill="#e6f6ec" stroke="#2f855a" stroke-width="1.5"/>
+  <text x="380" y="593" text-anchor="middle" font-size="14" font-weight="700" fill="#1a202c">Adaptador HTTP y listen()</text>
+  <text x="380" y="612" text-anchor="middle" font-size="12" fill="#2d3748">node:http · Express · Fastify</text>
+</svg>
