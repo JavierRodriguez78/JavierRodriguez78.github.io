@@ -10,8 +10,7 @@ cover:
   image: "img/xtaskjs/xtaskjs-logo.png"
   alt: "Logo de xTaskJS"
   relative: false
-draft: false
----
+  draft: false
 En el [artículo anterior]({{< ref "2026-11-20-xtaskjs-02-el-contenedor-de-dependencias.md" >}}) vimos cómo el contenedor registra y construye una clase. Pero dejé una pregunta en el aire: si tú nunca registras tus clases a mano, ¿cómo sabe el contenedor que existen?
 Hoy contesto a eso. Te cuento qué pasa entre que ejecutas `node` y la aplicación empieza a escuchar peticiones: el kernel, el escaneo de clases, el uso de worker threads, la resolución perezosa y el manifiesto precompilado.
 Qué pasa cuando llamas a `CreateApplication`
@@ -21,6 +20,8 @@ Crea el Kernel con las opciones que le pases.
 Registra los eventos del ciclo de vida (`starting`, `ready`...).
 Arranca el kernel (`kernel.boot`) y, cuando termina, deja el contenedor accesible para el resto del framework.
 Crea el adaptador HTTP (`node:http`, Express o Fastify) y, si lo pides con `autoListen`, se pone a escuchar.
+Este es el mapa completo del arranque. Lo iremos recorriendo por partes a lo largo del artículo:
+![Diagrama del proceso de arranque de xTaskJS: CreateApplication, kernel.boot, fuentes del manifiesto, autoloadFiles y adaptador HTTP](/img/xtaskjs/xtaskjs-arranque.svg)
 El kernel es el director de orquesta del arranque. Su trabajo es construir el contenedor y conseguir que sepa qué clases existen. Todo lo demás (rutas, colas, bots) llega después, cuando el contenedor ya está lleno.
 Cómo encuentra tus clases
 El método de `Kernel.boot` busca en tres sitios, siempre que existan: la carpeta `src` y la carpeta `packages` de tu proyecto, y el código del paquete `common`. En esas carpetas hace dos pasos:
@@ -79,6 +80,9 @@ El manifiesto guarda todos los ficheros `.ts` y `.js`, no solo los componentes. 
 La caché `.xtask-manifest.json` no se entera de los ficheros nuevos. Si añades un componente y no aparece, borra ese fichero. En desarrollo no pasa porque el vigilante lo actualiza, y en producción se usa el precompilado, que se regenera en cada build.
 No he medido todavía, de forma seria, cuánto compensan los worker threads. Lanzar workers también cuesta, y en proyectos pequeños puede que no salga a cuenta. Hay un benchmark de arranque en el repositorio precisamente para responder a eso con datos, no con intuiciones.
 Prefiero contarte esto a darte una tabla bonita de mejoras que no he comprobado.
+Lo que viene
+Ya sabemos cómo arranca la aplicación y cómo se llena el contenedor. En el siguiente artículo, "Un núcleo, tres servidores", vemos cómo el mismo código funciona con `node:http`, con Express y con Fastify, y qué hace falta para que cambiar de servidor sea cambiar una línea.
+Mientras tanto, el código está en GitHub y la documentación en xtaskjs.io. Si pruebas el benchmark en tu máquina, cuéntame qué números te salen. Y recuerda que todos los artículos se van agrupando en la serie xTaskJS.
 Lo que viene
 Ya sabemos cómo arranca la aplicación y cómo se llena el contenedor. En el siguiente artículo, "Un núcleo, tres servidores", vemos cómo el mismo código funciona con `node:http`, con Express y con Fastify, y qué hace falta para que cambiar de servidor sea cambiar una línea.
 Mientras tanto, el código está en GitHub y la documentación en xtaskjs.io. Si pruebas el benchmark en tu máquina, cuéntame qué números te salen. Y recuerda que todos los artículos se van agrupando en la serie xTaskJS
