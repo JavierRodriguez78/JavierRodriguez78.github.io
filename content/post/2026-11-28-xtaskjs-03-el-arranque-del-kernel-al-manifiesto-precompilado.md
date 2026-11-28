@@ -11,6 +11,7 @@ cover:
   alt: "Logo de xTaskJS"
   relative: false
   draft: false
+---
 En el [artículo anterior]({{< ref "2026-11-20-xtaskjs-02-el-contenedor-de-dependencias.md" >}}) vimos cómo el contenedor registra y construye una clase. Pero dejé una pregunta en el aire: si tú nunca registras tus clases a mano, ¿cómo sabe el contenedor que existen?
 Hoy contesto a eso. Te cuento qué pasa entre que ejecutas `node` y la aplicación empieza a escuchar peticiones: el kernel, el escaneo de clases, el uso de worker threads, la resolución perezosa y el manifiesto precompilado.
 Qué pasa cuando llamas a `CreateApplication`
