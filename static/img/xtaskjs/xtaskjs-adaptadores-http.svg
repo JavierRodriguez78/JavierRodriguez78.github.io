@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="438" viewBox="0 0 760 438" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title id="t">Un núcleo, tres servidores</title>
+  <desc id="d">La petición GET /health puede entrar por node:http, Express o Fastify. Cada adaptador pasa método, ruta, petición y respuesta al despachador de xTaskJS, que ejecuta HealthController.check y devuelve su resultado como JSON.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5 0 10Z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="436" rx="14" fill="#fff" stroke="#cbd5e1"/>
+  <g text-anchor="middle" fill="#172033">
+    <text x="380" y="34" font-size="21" font-weight="700">GET /health</text>
+    <text x="380" y="57" font-size="14">La misma petición: tres entradas alternativas</text>
+    <g fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arrow)">
+      <path d="M380 65V79H140V95"/><path d="M380 65V95"/><path d="M380 65V79H620V95"/>
+    </g>
+    <g fill="#e8f1fd" stroke="#2b6cb0" stroke-width="1.5">
+      <rect x="40" y="98" width="200" height="66" rx="10"/><rect x="280" y="98" width="200" height="66" rx="10"/><rect x="520" y="98" width="200" height="66" rx="10"/>
+    </g>
+    <g font-size="19" font-weight="700">
+      <text x="140" y="124">node:http</text><text x="380" y="124">Express</text><text x="620" y="124">Fastify</text>
+    </g>
+    <g font-size="14">
+      <text x="140" y="147">createServer</text><text x="380" y="147">middleware app.use</text><text x="620" y="147">ruta comodín</text>
+    </g>
+    <g fill="none" stroke="#475569" stroke-width="1.7">
+      <path d="M140 164V191H620V164"/><path d="M380 164V204" marker-end="url(#arrow)"/>
+    </g>
+    <rect x="135" y="208" width="490" height="66" rx="10" fill="#fff4d6" stroke="#9a6718" stroke-width="1.5"/>
+    <text x="380" y="235" font-size="18" font-weight="700">Despachador de xTaskJS</text>
+    <text x="380" y="257" font-size="14">Recibe método, ruta, petición y respuesta</text>
+    <path d="M380 274V302" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arrow)"/>
+    <rect x="195" y="306" width="370" height="60" rx="10" fill="#e7f6ec" stroke="#287344" stroke-width="1.5"/>
+    <text x="380" y="333" font-size="17" font-weight="700">HealthController.check()</text>
+    <text x="380" y="352" font-size="13">Devuelve un objeto al despachador</text>
+    <text x="380" y="405" font-size="15" font-weight="600">El núcleo escribe la respuesta: 200 · JSON</text>
+  </g>
+</svg>
