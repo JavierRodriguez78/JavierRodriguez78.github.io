@@ -10,7 +10,7 @@ cover:
   image: "img/xtaskjs/xtaskjs-logo.png"
   alt: "Logo de xTaskJS"
   relative: false
-draft: true
+draft: false
 ---
 
 En el [artículo anterior]({{< ref "2026-12-04-xtaskjs-04-un-nucleo-tres-servidores.md" >}}) seguí una petición hasta el controlador. Hoy me interesa lo que pasa después. Supón que tienes un pedido en borrador y que el cliente pulsa **Confirmar**. ¿Dónde compruebas el importe? ¿Quién decide si se puede confirmar? Y cuando vuelves a abrir el pedido, ¿de dónde sale lo que ves?
