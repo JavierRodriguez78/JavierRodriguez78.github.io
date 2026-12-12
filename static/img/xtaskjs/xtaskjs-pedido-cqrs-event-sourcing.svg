@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="700" viewBox="0 0 720 700" role="img" aria-labelledby="title desc">
+  <title id="title">Del comando al resumen del pedido</title>
+  <desc id="desc">En escritura, el CommandBus lleva ConfirmarPedido al manejador. Este carga el agregado desde su historial. El agregado aplica reglas y el repositorio guarda PedidoConfirmado. El suscriptor de eventos actualiza el resumen. En lectura, el QueryBus entrega ObtenerResumenPedido al manejador, que lee el resumen sin reconstruir el agregado.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L10 6L1 11Z" fill="#35435d"/></marker>
+    <marker id="event-arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L10 6L1 11Z" fill="#845216"/></marker>
+  </defs>
+  <style>
+    text {font-family: system-ui, "DejaVu Sans", sans-serif; fill:#15243b}
+    .eyebrow {font-size:17px;font-weight:750;letter-spacing:2px;fill:#41516a}
+    .heading {font-size:32px;font-weight:750;letter-spacing:-.7px}
+    .lane {font-size:19px;font-weight:750;letter-spacing:1.55px}
+    .node {font-size:23px;font-weight:750}
+    .detail {font-size:19px;fill:#37485e}
+    .caption {font-size:19px;fill:#394b63}
+    .label {font-size:18px;font-weight:700;fill:#394b63}
+    .flow {stroke:#35435d;stroke-width:2.6;fill:none;marker-end:url(#arrow)}
+    .events {stroke:#845216;stroke-width:2.6;fill:none;marker-end:url(#event-arrow)}
+  </style>
+  <rect x="1" y="1" width="718" height="698" rx="26" fill="#f3f6fa" stroke="#cdd7e4" stroke-width="2"/>
+  <text class="eyebrow" x="30" y="42">XTASKJS · ENTREGA V</text>
+  <text class="heading" x="30" y="86">Del comando al resumen del pedido</text>
+  <rect x="24" y="116" width="318" height="507" rx="20" fill="#e8eefc"/>
+  <rect x="378" y="116" width="318" height="507" rx="20" fill="#e4f3ef"/>
+  <text class="lane" x="42" y="150" style="fill:#244d9c">01 · ESCRITURA</text>
+  <text class="lane" x="396" y="150" style="fill:#116454">02 · LECTURA</text>
+
+  <path class="flow" d="M183 231V253"/>
+  <path class="flow" d="M183 317V339"/>
+  <path class="flow" d="M537 231V253"/>
+  <path class="flow" d="M537 317V397"/>
+  <text class="label" x="552" y="361">lee</text>
+  <path class="events" d="M183 441V529"/>
+  <text class="label" x="199" y="482" style="fill:#754911">guarda el evento</text>
+  <path class="events" d="M324 567H394"/>
+  <path class="events" d="M537 529V488"/>
+  <text class="label" x="551" y="513" style="fill:#754911">actualiza</text>
+
+  <g>
+    <rect x="42" y="169" width="282" height="62" rx="12" fill="#fff" stroke="#8da8dd"/>
+    <text class="node" x="56" y="196">ConfirmarPedido</text><text class="detail" x="56" y="219">Solicita un cambio</text>
+    <rect x="396" y="169" width="282" height="62" rx="12" fill="#fff" stroke="#80b8ac"/>
+    <text class="node" x="410" y="196" style="font-size:18px">ObtenerResumenPedido</text><text class="detail" x="410" y="219">Consulta del estado actual</text>
+    <rect x="42" y="255" width="282" height="62" rx="12" fill="#fff" stroke="#8da8dd"/>
+    <text class="node" x="56" y="282">CommandBus</text><text class="detail" x="56" y="305">Despacha el comando</text>
+    <rect x="396" y="255" width="282" height="62" rx="12" fill="#fff" stroke="#80b8ac"/>
+    <text class="node" x="410" y="282">QueryBus</text><text class="detail" x="410" y="305">Despacha la consulta</text>
+    <rect x="42" y="341" width="282" height="100" rx="12" fill="#fff" stroke="#8da8dd"/>
+    <text class="node" x="56" y="371">Agregado Pedido</text><text class="detail" x="56" y="400">Reconstruye el estado.</text><text class="detail" x="56" y="425">TotalPedido valida el total.</text>
+    <rect x="396" y="399" width="282" height="87" rx="12" fill="#fff" stroke="#80b8ac"/>
+    <text class="node" x="410" y="430">Resumen del pedido</text><text class="detail" x="410" y="457">Estado y total del pedido</text>
+    <rect x="42" y="531" width="282" height="72" rx="12" fill="#fff3db" stroke="#c59250"/>
+    <text class="node" x="56" y="562">Almacén de eventos</text><text class="detail" x="56" y="586">v1 Creado · v2 Confirmado</text>
+    <rect x="396" y="531" width="282" height="72" rx="12" fill="#fff3db" stroke="#c59250"/>
+    <text class="node" x="410" y="562">Suscriptor</text><text class="detail" x="410" y="586">Proyecta los eventos</text>
+  </g>
+  <text class="caption" x="32" y="655">El historial es la fuente de verdad.</text>
+  <text class="caption" x="32" y="681">La consulta lee una proyección, sin reconstruir el agregado.</text>
+</svg>
