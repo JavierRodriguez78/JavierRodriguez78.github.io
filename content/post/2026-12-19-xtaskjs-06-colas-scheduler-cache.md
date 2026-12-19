@@ -10,7 +10,7 @@ cover:
   image: "img/xtaskjs/xtaskjs-logo.png"
   alt: "Logo de xTaskJS"
   relative: false
-draft: true
+draft: false
 ---
 
 En el [artículo anterior]({{< ref "2026-12-12-xtaskjs-05-value-objects-cqrs-event-sourcing.md" >}} confirmé un pedido de 25,90 € y dejé su estado en un modelo de lectura. Hoy quiero añadir un panel que muestre cuántos pedidos se han confirmado y cuánto suman. La primera idea es hacer dos consultas cada vez que alguien abre el panel. Si hay poco tráfico y la consulta es barata, probablemente lo dejaría así.
