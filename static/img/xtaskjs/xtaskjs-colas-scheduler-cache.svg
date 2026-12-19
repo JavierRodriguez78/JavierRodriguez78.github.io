@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="646" viewBox="0 0 720 646" role="img" aria-labelledby="title desc">
+  <title id="title">Del reloj al resumen de pedidos</title>
+  <desc id="desc">Cada cinco minutos el scheduler publica un trabajo en memoria o RabbitMQ. El consumidor recalcula y guarda el resumen en la base de datos y después invalida la caché. El panel consulta memoria o Redis; si no hay valor, lee el resumen de la base de datos y vuelve a cachearlo.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L9 5L1 9Z" fill="#435675"/></marker>
+    <marker id="miss" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L9 5L1 9Z" fill="#9a5421"/></marker>
+    <style>
+      text {font-family: system-ui, "DejaVu Sans", sans-serif; fill:#15243b}
+      .eyebrow {font-size:15px;font-weight:750;letter-spacing:1.9px;fill:#41516a}
+      .heading {font-size:32px;font-weight:750;letter-spacing:-.7px}
+      .lane {font-size:16px;font-weight:750;letter-spacing:1.45px}
+      .node {font-size:20px;font-weight:750}
+      .detail {font-size:15.5px;fill:#344861}
+      .note {font-size:16px;fill:#394b63}
+      .flow {stroke:#435675;stroke-width:2;fill:none;marker-end:url(#arrow)}
+      .follow {stroke:#9a5421;stroke-width:2;fill:none;stroke-dasharray:6 5;marker-end:url(#miss)}
+    </style>
+  </defs>
+  <rect x="1" y="1" width="718" height="644" rx="24" fill="#f3f6fb" stroke="#d4ddea"/>
+  <text x="34" y="42" class="eyebrow">XTASKJS · VI</text>
+  <text x="34" y="81" class="heading">Del reloj al resumen de pedidos</text>
+  <rect x="24" y="112" width="672" height="286" rx="18" fill="#eaf0fb"/>
+  <text x="42" y="145" class="lane">01 · TRABAJO EN SEGUNDO PLANO</text>
+
+  <rect x="42" y="166" width="185" height="91" rx="13" fill="#fff" stroke="#a9bddb"/>
+  <text x="55" y="196" class="node">Scheduler</text>
+  <text x="55" y="222" class="detail">Cada 5 minutos</text>
+  <text x="55" y="242" class="detail">publica el día UTC.</text>
+
+  <rect x="267" y="166" width="185" height="91" rx="13" fill="#fff" stroke="#a9bddb"/>
+  <text x="280" y="196" class="node">Cola</text>
+  <text x="280" y="222" class="detail">En memoria</text>
+  <text x="280" y="242" class="detail">o en RabbitMQ.</text>
+
+  <rect x="492" y="166" width="185" height="91" rx="13" fill="#fff" stroke="#a9bddb"/>
+  <text x="505" y="196" class="node">Consumidor</text>
+  <text x="505" y="222" class="detail">Recalcula el resumen.</text>
+  <text x="505" y="242" class="detail">No acumula duplicados.</text>
+
+  <path class="flow" d="M229 212H265"/>
+  <path class="flow" d="M454 212H490"/>
+  <path class="flow" d="M585 259V281"/>
+
+  <rect x="492" y="283" width="185" height="66" rx="13" fill="#e0f0e9" stroke="#8eb7a7"/>
+  <text x="505" y="310" class="node">Base de datos</text>
+  <text x="505" y="333" class="detail">Resumen persistido.</text>
+
+  <rect x="247" y="283" width="202" height="66" rx="13" fill="#fff5e8" stroke="#d6b38d"/>
+  <text x="260" y="310" class="node">Invalida la caché</text>
+  <text x="260" y="333" class="detail">Después de guardar.</text>
+  <path class="flow" d="M490 316H451"/>
+  <text x="42" y="378" class="note">La base de datos conserva el resumen; la caché es prescindible.</text>
+
+  <rect x="24" y="414" width="672" height="190" rx="18" fill="#e9f4ed"/>
+  <text x="42" y="448" class="lane">02 · LECTURA DEL PANEL</text>
+
+  <rect x="42" y="468" width="185" height="84" rx="13" fill="#fff" stroke="#a9c7b9"/>
+  <text x="55" y="501" class="node">Panel</text>
+  <text x="55" y="529" class="detail">Pide el resumen.</text>
+
+  <rect x="267" y="468" width="185" height="84" rx="13" fill="#fff" stroke="#a9c7b9"/>
+  <text x="280" y="501" class="node">Caché</text>
+  <text x="280" y="529" class="detail">Memoria o Redis.</text>
+
+  <rect x="492" y="468" width="185" height="84" rx="13" fill="#fff" stroke="#a9c7b9"/>
+  <text x="505" y="501" class="node">Resumen</text>
+  <text x="505" y="529" class="detail">Lee la base de datos.</text>
+
+  <path class="flow" d="M229 509H265"/>
+  <path class="follow" d="M454 509H490"/>
+  <text x="42" y="583" class="note">Si falta la clave, lee el resumen y lo guarda con su TTL.</text>
+  <text x="35" y="629" class="note">Scheduler = cuándo · cola = qué trabajo · caché = qué lectura reutilizar</text>
+</svg>
