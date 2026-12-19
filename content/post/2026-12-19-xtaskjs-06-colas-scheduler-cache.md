@@ -13,7 +13,7 @@ cover:
 draft: false
 ---
 
-En el [artículo anterior]({{< ref "2026-12-12-xtaskjs-05-value-objects-cqrs-event-sourcing.md" >}} confirmé un pedido de 25,90 € y dejé su estado en un modelo de lectura. Hoy quiero añadir un panel que muestre cuántos pedidos se han confirmado y cuánto suman. La primera idea es hacer dos consultas cada vez que alguien abre el panel. Si hay poco tráfico y la consulta es barata, probablemente lo dejaría así.
+En el [artículo anterior]({{< ref "2026-12-12-xtaskjs-05-value-objects-cqrs-event-sourcing.md" >}}) confirmé un pedido de 25,90 € y dejé su estado en un modelo de lectura. Hoy quiero añadir un panel que muestre cuántos pedidos se han confirmado y cuánto suman. La primera idea es hacer dos consultas cada vez que alguien abre el panel. Si hay poco tráfico y la consulta es barata, probablemente lo dejaría así.
 
 Pero supón que el cálculo empieza a pesar, varios usuarios abren el panel a la vez y nos vale con que el dato se actualice cada pocos minutos. Ahí aparecen tres preguntas distintas: ¿cuándo recalculo?, ¿quién se queda con el trabajo si la web está ocupada? y ¿qué puedo reutilizar en la próxima lectura? En xTaskJS las responden tres paquetes distintos.
 
