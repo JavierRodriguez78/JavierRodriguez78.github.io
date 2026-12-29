@@ -1,0 +1,37 @@
+name: Bilingual browser checks
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.170.0'
+          extended: true
+      - name: Build local preview
+        run: hugo --minify --baseURL http://127.0.0.1:8765/
+      - name: Install browser test dependency
+        run: npm install --prefix "$RUNNER_TEMP/i18n-browser" --ignore-scripts --no-audit --no-fund playwright@1.58.2
+      - name: Test language switcher on mobile and keyboard
+        shell: bash
+        run: |
+          set -euo pipefail
+          google-chrome --version
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory docs > "$RUNNER_TEMP/i18n-server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:8765/ >/dev/null; then break; fi
+            sleep 1
+          done
+          NODE_PATH="$RUNNER_TEMP/i18n-browser/node_modules" node scripts/check-i18n-browser.cjs
