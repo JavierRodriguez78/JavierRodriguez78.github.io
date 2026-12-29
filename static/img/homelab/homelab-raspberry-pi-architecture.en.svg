@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+<title id="title">Home homelab · Raspberry Pi 4</title><desc id="desc">Service architecture, private remote access and monitoring. Tailscale and Cloudflare provide remote access; the Raspberry Pi hosts Docker services and systemd backups.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#637083"/></marker></defs>
+<rect width="1440" height="900" rx="18" fill="#f3f6fa"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#101827">
+<text x="720" y="42" text-anchor="middle" font-size="32" fill="#101827" font-weight="700">Home homelab · Raspberry Pi 4</text>
+<text x="720" y="71" text-anchor="middle" font-size="18" fill="#46566d" font-weight="400">Service architecture, remote access and monitoring</text>
+<rect x="25" y="150" width="225" height="88" rx="15" fill="#edf2fc" stroke="#315da4" stroke-width="2"/>
+<text x="137.5" y="180" text-anchor="middle" font-size="18" fill="#101827" font-weight="700">Android / laptop</text>
+<text x="137.5" y="203" text-anchor="middle" font-size="14" fill="#46566d" font-weight="400">Away from home</text>
+<rect x="300" y="106" width="290" height="78" rx="15" fill="#e6f4fd" stroke="#1676a2" stroke-width="2"/>
+<text x="445.0" y="136" text-anchor="middle" font-size="18" fill="#101827" font-weight="700">Tailscale</text>
+<text x="445.0" y="159" text-anchor="middle" font-size="14" fill="#46566d" font-weight="400">VPN · Exit Node · Subnet Router</text>
+<rect x="300" y="204" width="290" height="78" rx="15" fill="#fff4e3" stroke="#dd800d" stroke-width="2"/>
+<text x="445.0" y="234" text-anchor="middle" font-size="18" fill="#101827" font-weight="700">Cloudflare Zero Trust</text>
+<text x="445.0" y="257" text-anchor="middle" font-size="14" fill="#46566d" font-weight="400">Tunnel + WARP · private access</text>
+<rect x="680" y="150" width="275" height="88" rx="15" fill="#f0f2f5" stroke="#637083" stroke-width="2"/>
+<text x="817.5" y="180" text-anchor="middle" font-size="18" fill="#101827" font-weight="700">Home router</text>
+<text x="817.5" y="203" text-anchor="middle" font-size="14" fill="#46566d" font-weight="400">Home LAN /24</text>
+<rect x="1050" y="150" width="350" height="88" rx="15" fill="#f0f2f5" stroke="#637083" stroke-width="2"/>
+<text x="1225.0" y="180" text-anchor="middle" font-size="18" fill="#101827" font-weight="700">Internet</text>
+<text x="1225.0" y="203" text-anchor="middle" font-size="14" fill="#46566d" font-weight="400">Connection through the ISP</text>
+<path d="M250 174 L300 145" fill="none" stroke="#637083" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M250 216 L300 245" fill="none" stroke="#637083" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M590 145 L680 175" fill="none" stroke="#637083" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M590 245 L680 224" fill="none" stroke="#637083" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M955 195 H1050" fill="none" stroke="#637083" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M817 238 V315" fill="none" stroke="#637083" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="270" y="315" width="900" height="238" rx="15" fill="#e8f7ed" stroke="#16814b" stroke-width="2"/>
+<text x="720" y="355" text-anchor="middle" font-size="26" fill="#101827" font-weight="700">Raspberry Pi 4 · Debian 13 · 4 GB RAM</text>
+<text x="720" y="382" text-anchor="middle" font-size="16" fill="#46566d" font-weight="400">Ethernet · static LAN IP · Docker Engine + Docker Compose</text>
+<rect x="295" y="415" width="200" height="101" rx="15" fill="#e6f4fd" stroke="#1676a2" stroke-width="2"/>
+<text x="395.0" y="445" text-anchor="middle" font-size="18" fill="#101827" font-weight="700">Tailscale</text>
+<text x="395.0" y="468" text-anchor="middle" font-size="14" fill="#46566d" font-weight="400">Debian service</text>
+<rect x="510" y="415" width="200" height="101" rx="15" fill="#fff0f0" stroke="#bd3c2b" stroke-width="2"/>
+<text x="610.0" y="445" text-anchor="middle" font-size="18" fill="#101827" font-weight="700">UFW + iptables</text>
+<text x="610.0" y="468" text-anchor="middle" font-size="14" fill="#46566d" font-weight="400">Firewall / forwarding</text>
+<rect x="725" y="415" width="200" height="101" rx="15" fill="#f2eafb" stroke="#8351d8" stroke-width="2"/>
+<text x="825.0" y="445" text-anchor="middle" font-size="18" fill="#101827" font-weight="700">systemd</text>
+<text x="825.0" y="468" text-anchor="middle" font-size="14" fill="#46566d" font-weight="400">Daily backups</text>
+<rect x="940" y="415" width="205" height="101" rx="15" fill="#fff4e3" stroke="#dd800d" stroke-width="2"/>
+<text x="1042.5" y="445" text-anchor="middle" font-size="18" fill="#101827" font-weight="700">cloudflared</text>
+<text x="1042.5" y="468" text-anchor="middle" font-size="14" fill="#46566d" font-weight="400">Container</text>
+<path d="M320 184 H275 V300 H445 V315" fill="none" stroke="#637083" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M555 282 V296 H945 V315" fill="none" stroke="#637083" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="720" y="542" text-anchor="middle" font-size="23" fill="#101827" font-weight="700">Docker services</text>
+<path d="M720 553 V585 H160 V610" fill="none" stroke="#637083" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="30" y="610" width="260" height="90" rx="15" fill="#fcecf3" stroke="#c42670" stroke-width="2"/>
+<text x="160.0" y="640" text-anchor="middle" font-size="18" fill="#101827" font-weight="700">Pi-hole</text>
+<text x="160.0" y="663" text-anchor="middle" font-size="14" fill="#46566d" font-weight="400">DNS · blocking</text>
+<path d="M720 553 V585 H440 V610" fill="none" stroke="#637083" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="310" y="610" width="260" height="90" rx="15" fill="#edf2fc" stroke="#315da4" stroke-width="2"/>
+<text x="440.0" y="640" text-anchor="middle" font-size="18" fill="#101827" font-weight="700">Homepage</text>
+<text x="440.0" y="663" text-anchor="middle" font-size="14" fill="#46566d" font-weight="400">Central dashboard</text>
+<path d="M720 553 V585 H720 V610" fill="none" stroke="#637083" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="590" y="610" width="260" height="90" rx="15" fill="#e8f7ed" stroke="#16814b" stroke-width="2"/>
+<text x="720.0" y="640" text-anchor="middle" font-size="18" fill="#101827" font-weight="700">Uptime Kuma</text>
+<text x="720.0" y="663" text-anchor="middle" font-size="14" fill="#46566d" font-weight="400">Availability</text>
+<path d="M720 553 V585 H1000 V610" fill="none" stroke="#637083" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="870" y="610" width="260" height="90" rx="15" fill="#f2eafb" stroke="#8351d8" stroke-width="2"/>
+<text x="1000.0" y="640" text-anchor="middle" font-size="18" fill="#101827" font-weight="700">Glances</text>
+<text x="1000.0" y="663" text-anchor="middle" font-size="14" fill="#46566d" font-weight="400">Host resources</text>
+<path d="M720 553 V585 H1280 V610" fill="none" stroke="#637083" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1150" y="610" width="260" height="90" rx="15" fill="#f0f2f5" stroke="#637083" stroke-width="2"/>
+<text x="1280.0" y="640" text-anchor="middle" font-size="17" fill="#101827" font-weight="700">Docker Socket Proxy</text>
+<text x="1280.0" y="663" text-anchor="middle" font-size="14" fill="#46566d" font-weight="400">Restricted Docker API</text>
+<path d="M825 516 V565 H15 V730 H240 V752" fill="none" stroke="#637083" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<path d="M440 700 V730 H720 V752" fill="none" stroke="#637083" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<path d="M1042 516 H1427 V730 H1200 V752" fill="none" stroke="#637083" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<rect x="30" y="752" width="420" height="90" rx="15" fill="#f2eafb" stroke="#8351d8" stroke-width="2"/>
+<text x="240.0" y="782" text-anchor="middle" font-size="18" fill="#101827" font-weight="700">Backups</text>
+<text x="240.0" y="805" text-anchor="middle" font-size="14" fill="#46566d" font-weight="400">Script + systemd timer · retain seven copies</text>
+<rect x="510" y="752" width="420" height="90" rx="15" fill="#edf2fc" stroke="#315da4" stroke-width="2"/>
+<text x="720.0" y="782" text-anchor="middle" font-size="18" fill="#101827" font-weight="700">LAN access</text>
+<text x="720.0" y="805" text-anchor="middle" font-size="14" fill="#46566d" font-weight="400">Dashboard, DNS and monitoring</text>
+<rect x="990" y="752" width="420" height="90" rx="15" fill="#fff4e3" stroke="#dd800d" stroke-width="2"/>
+<text x="1200.0" y="782" text-anchor="middle" font-size="18" fill="#101827" font-weight="700">Remote access</text>
+<text x="1200.0" y="805" text-anchor="middle" font-size="14" fill="#46566d" font-weight="400">Tailscale and Cloudflare · no port forwarding</text>
+<text x="720" y="880" text-anchor="middle" font-size="15" fill="#637083" font-weight="400">Simplified logical diagram · routes and permissions must be authorised on each platform</text>
+</g></svg>
