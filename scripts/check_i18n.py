@@ -1,5 +1,6 @@
 """Verify the generated bilingual site using only Python's standard library."""
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -60,6 +61,18 @@ for translated in Path("content").rglob("*.en.md"):
     for prefix, other_lang, other_prefix in (("", "en", "en/"), ("en/", "es", "")):
         head = Head(root / prefix / route / "index.html")
         assert any(l.get("hreflang") == other_lang and l.get("href") == base + "/" + other_prefix + route for l in head.links), translated
+
+# All historical articles must have a matching translation; code examples are
+# preserved verbatim (apart from trailing whitespace).
+post_dir = Path("content/post")
+spanish_posts = sorted(p for p in post_dir.glob("*.md") if not p.name.startswith("_") and not p.name.endswith(".en.md"))
+fence = re.compile(r"^[ ]*```[^\n]*\n.*?^[ ]*```[^\n]*", re.MULTILINE | re.DOTALL)
+for source in spanish_posts:
+    target = source.with_name(source.stem + ".en.md")
+    assert target.exists(), f"Missing translation: {source}"
+    original_code = [b.rstrip() for b in fence.findall(source.read_text())]
+    translated_code = [b.rstrip() for b in fence.findall(target.read_text())]
+    assert original_code == translated_code, f"Code changed: {target}"
 
 ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 sitemap = ET.parse(root / "sitemap.xml")
