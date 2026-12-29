@@ -32,3 +32,9 @@
 {{- end }}
 
 {{- end }}
+
+{{- if .IsTranslated }}
+  {{- range .AllTranslations }}{{- if eq .Lang "es" }}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+  {{- end }}{{- end }}
+{{- end }}

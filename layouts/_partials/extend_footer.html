@@ -8,12 +8,12 @@
   #cookie-banner button{cursor:pointer;font:inherit;padding:8px 16px;border-radius:6px;border:1px solid var(--primary);background:var(--theme);color:var(--primary)}
   #cookie-banner button.cb-accept{background:var(--primary);color:var(--theme)}
 </style>
-<div id="cookie-banner" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
+<div id="cookie-banner" role="dialog" aria-live="polite" aria-label="{{ i18n "cookieNotice" }}">
   <div class="cb-inner">
-    <p>Uso cookies de <strong>Google Analytics</strong> para conocer cómo se usa el blog. Solo se activan si las aceptas. Más información en la <a href="{{ "cookies/" | relLangURL }}">política de privacidad y cookies</a>.</p>
+    <p>{{ i18n "cookieMessage" | safeHTML }} <a href="{{ "cookies/" | relLangURL }}">{{ i18n "cookiePolicy" }}</a>.</p>
     <div class="cb-actions">
-      <button type="button" class="cb-reject" id="cookie-reject">Rechazar</button>
-      <button type="button" class="cb-accept" id="cookie-accept">Aceptar</button>
+      <button type="button" class="cb-reject" id="cookie-reject">{{ i18n "cookieReject" }}</button>
+      <button type="button" class="cb-accept" id="cookie-accept">{{ i18n "cookieAccept" }}</button>
     </div>
   </div>
 </div>

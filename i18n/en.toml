@@ -1,0 +1,41 @@
+[portfolioHello]
+other = "Hi, I'm Xavi 👋"
+
+[portfolioSections]
+other = "Sections"
+
+[portfolioExperience]
+other = "Experience"
+
+[portfolioProjects]
+other = "Projects"
+
+[portfolioAbout]
+other = "About me"
+
+[portfolioWork]
+other = "Work experience"
+
+[portfolioEarlier]
+other = "Earlier career (occupational health and safety)"
+
+[portfolioCerts]
+other = "Education and certifications"
+
+[cookieNotice]
+other = "Cookie notice"
+
+[cookieMessage]
+other = "I use <strong>Google Analytics</strong> cookies to understand how the blog is used. They are only enabled if you accept them. See the"
+
+[cookiePolicy]
+other = "privacy and cookie policy"
+
+[cookieReject]
+other = "Reject"
+
+[cookieAccept]
+other = "Accept"
+
+[languageHome]
+other = "homepage"
