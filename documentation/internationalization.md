@@ -38,8 +38,7 @@ share static assets and the same consent decision on the same origin.
 ## Initial rollout status
 
 This first draft adds the multilingual infrastructure, standalone pages,
-portfolio and four complete 2021 article translations. The remaining six
-2020 articles, homelab article and six xTaskJS articles are tracked in issues
-#5 and #6; translations and any diagram localisation must be completed and
+portfolio and four complete 2021 article translations. The six 2020 articles are translated in the follow-up branch for #5.
+The homelab article and six xTaskJS articles remain tracked in #6; translations and any diagram localisation must be completed and
 reviewed before releasing the complete English blog. Spanish posts without
 translations continue to have a language switch to the English homepage.
