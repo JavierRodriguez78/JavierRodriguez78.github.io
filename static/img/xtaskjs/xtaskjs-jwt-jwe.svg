@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="526" viewBox="0 0 720 526" role="img" aria-labelledby="title desc">
+<title id="title">JWT firmado frente a JWE</title>
+<desc id="desc">Tres segmentos en JWS; cinco en JWE con clave vacía para dir, IV, texto cifrado y etiqueta de autenticación.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L9 5L1 9Z" fill="#435675"/></marker><style>
+text {font-family:system-ui,"DejaVu Sans",sans-serif;fill:#15243b}
+.eyebrow {font-size:15px;font-weight:750;letter-spacing:1.9px;fill:#41516a}
+.heading {font-size:29px;font-weight:750;letter-spacing:-.7px}
+.node {font-size:19px;font-weight:750}
+.detail {font-size:16px;fill:#344861}
+.small {font-size:14px;fill:#344861}
+.status {font-size:18px;font-weight:750}
+.flow {stroke:#435675;stroke-width:2;fill:none;marker-end:url(#arrow)}
+</style></defs>
+<rect x="1" y="1" width="718" height="524" rx="24" fill="#f3f6fb" stroke="#d4ddea"/>
+<text x="34" y="37" class="eyebrow" text-anchor="start">XTASKJS · VII</text>
+<text x="34" y="76" class="heading" text-anchor="start">JWT firmado frente a JWE</text>
+<text x="34" y="123" class="node" text-anchor="start">JWS · 3 segmentos</text><rect x="34" y="143" width="204" height="62" rx="13" fill="#e0f0e9" stroke="#8eb7a7"/><text x="136" y="181" class="node" text-anchor="middle">Cabecera</text><text x="248" y="182" class="node" text-anchor="middle">·</text><rect x="258" y="143" width="204" height="62" rx="13" fill="#e0f0e9" stroke="#8eb7a7"/><text x="360" y="181" class="node" text-anchor="middle">Contenido</text><text x="472" y="182" class="node" text-anchor="middle">·</text><rect x="482" y="143" width="204" height="62" rx="13" fill="#eaf0fb" stroke="#a9bddb"/><text x="584" y="181" class="node" text-anchor="middle">MAC / firma</text><text x="34" y="232" class="detail" text-anchor="start">Base64URL: cabecera y contenido legibles.</text><text x="34" y="289" class="node" text-anchor="start">JWE compacto · 5 segmentos</text><rect x="34" y="309" width="124" height="80" rx="13" fill="#eaf0fb" stroke="#a9bddb"/><text x="96" y="340" class="node" text-anchor="middle">Cabecera</text><text x="96" y="366" class="small" text-anchor="middle"></text><text x="162" y="351" class="small" text-anchor="middle">·</text><rect x="166" y="309" width="124" height="80" rx="13" fill="#eaf0fb" stroke="#a9bddb"/><text x="228" y="340" class="node" text-anchor="middle">Clave</text><text x="228" y="366" class="small" text-anchor="middle">vacía (dir)</text><text x="294" y="351" class="small" text-anchor="middle">·</text><rect x="298" y="309" width="124" height="80" rx="13" fill="#eaf0fb" stroke="#a9bddb"/><text x="360" y="340" class="node" text-anchor="middle">IV</text><text x="360" y="366" class="small" text-anchor="middle">vector</text><text x="426" y="351" class="small" text-anchor="middle">·</text><rect x="430" y="309" width="124" height="80" rx="13" fill="#fff5e8" stroke="#d6b38d"/><text x="492" y="340" class="node" text-anchor="middle">Texto</text><text x="492" y="366" class="small" text-anchor="middle">cifrado</text><text x="558" y="351" class="small" text-anchor="middle">·</text><rect x="562" y="309" width="124" height="80" rx="13" fill="#eaf0fb" stroke="#a9bddb"/><text x="624" y="340" class="node" text-anchor="middle">Etiqueta</text><text x="624" y="366" class="small" text-anchor="middle">de autentic.</text><text x="34" y="421" class="detail" text-anchor="start">A256GCM: contenido cifrado y autenticado.</text><rect x="34" y="447" width="652" height="56" rx="13" fill="#fff" stroke="#d4ddea"/><text x="360" y="480" class="detail" text-anchor="middle">En ambos casos, usa HTTPS y no registres el token.</text>
+</svg>
