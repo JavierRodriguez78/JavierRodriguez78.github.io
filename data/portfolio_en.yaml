@@ -1,0 +1,68 @@
+badge: "Available to talk"
+role: "Software Manager · DevOps · former CTO"
+location: "Burjassot, Valencia"
+intro: "I've been involved in computing since I was 14 (with an Amstrad CPC 464). I'm a Software Manager at Openbank Pay, and was CTO at GeeksHubs and Widitrade and director of the DevOps Bootcamp at GeeksHubs Academy. I work across development and infrastructure: DevOps, homelab and anything that can be automated."
+experience:
+  - title: "Software Manager"
+    company: "Openbank Pay (Open Digital Services)"
+    period: "Oct 2022 – present"
+    description: "Software management at Openbank Pay. Hybrid working, Valencian Community."
+  - title: "DevOps Bootcamp Director"
+    company: "GeeksHubs Academy"
+    period: "Jan 2019 – Dec 2024"
+    description: "Managed classes, teaching staff and students, coordinated the teaching team and adapted course content to market needs."
+  - title: "Full-stack developer"
+    company: "Power Electronics"
+    period: "Dec 2021 – Oct 2022"
+    description: "Nest.js, Angular, TypeScript, Redis, RabbitMQ, CQRS, Event Sourcing, hexagonal architecture, Mongo/SQL, Ansible, Socket.io and SAP integration."
+  - title: "CTO"
+    company: "Widitrade"
+    period: "Sep 2021 – Dec 2021"
+    description: "Technical leadership in Madrid."
+  - title: "IT Director / CTO"
+    company: "GeeksHubs"
+    period: "Aug 2018 – Sep 2021"
+    description: "Project, team and infrastructure management (AWS, Terraform, Ansible). Client development in Java, Spring Boot/Cloud, PHP, Laravel, Symfony, Node.js, Nest.js, React, Angular and Vue. Training for organisations including Diputación de Valencia, Unión Alcoyana, Edicom, Avantio, AquaService, All4Business, TomasGreg and Ribera Salud: Java, Kafka, Jenkins, Ansible, AWS, TDD, microservices and refactoring."
+  - title: "Software developer"
+    company: "Rumbo Sistemas"
+    period: "Mar 2017 – Mar 2018"
+    description: "Java, C#, WebServices and T-SQL."
+  - title: "Back-end developer"
+    company: "GeeksHubs"
+    period: "Jun 2016 – Aug 2018"
+    description: "Full-stack M.E.A.N. development and systems maintenance. Previously an intern (Nov 2015 – Jun 2016) working with Node.js, PHP/Symfony, PhoneGap and Ionic."
+earlier:
+  - title: "Quality, Environment and Health & Safety Manager"
+    company: "Cyes Infraestructuras"
+    period: "Mar 2008 – Oct 2014"
+    description: "Maritime construction management: health and safety plans, quality, environment and internal audits."
+  - title: "Construction Lead, external occupational health and safety service"
+    company: "CEPERSA"
+    period: "Mar 2002 – Mar 2008"
+    description: "Occupational health and safety, risk assessments and emergency plans, coordinating a team of four specialists."
+  - title: "Occupational Health and Safety Specialist"
+    company: "Estudis i Prevenció"
+    period: "Nov 1999 – Mar 2002"
+    description: "Risk assessments, health and safety plans and training."
+projects:
+  - title: "XtaskJS"
+    tags: ["TypeScript", "Node.js", "Framework"]
+    description: "My own Node.js framework. I explain why and how I'm building it in a series of posts."
+    image: "/img/xtaskjs/xtaskjs-logo.png"
+    links:
+      - { name: "Website", icon: "web", url: "https://xtaskjs.io/" }
+      - { name: "Code", icon: "github", url: "https://github.com/xtaskjs" }
+      - { name: "Series (Spanish)", icon: "post", url: "/post/2026-11-15-xtaskjs-01-por-que-un-framework-propio/" }
+  - title: "Skeletor TypeScript DDD"
+    tags: ["TypeScript", "DDD", "Architecture"]
+    description: "TypeScript project skeleton with Domain-Driven Design, DI and TypeORM."
+    image: "/img/back.jpg"
+    links:
+      - { name: "Code", icon: "github", url: "https://github.com/GeeksHubs/typescript-di-typeorm-ddd-skeletor" }
+      - { name: "Post", icon: "post", url: "/en/post/2021-12-11-skeletor-typescript-ddd/" }
+certs:
+  - "AWS Cloud Practitioner Essentials"
+  - "Scrum Manager"
+  - "Deploying applications in the AWS cloud (UPV)"
+  - "Application development with Java 12/13 (UPV)"
+  - "Mobile application development with PhoneGap"

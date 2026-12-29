@@ -1,9 +1,10 @@
 {{- define "main" }}
-{{- $d := site.Data.portfolio }}
+{{- $d := hugo.Data.portfolio }}
+{{- if eq .Lang "en" }}{{- $d = hugo.Data.portfolio_en }}{{- end }}
 <section class="pf-hero">
   <img class="pf-avatar" src="/img/me.jpg" alt="{{ site.Params.author }}" width="112" height="112">
   {{- with $d.badge }}<a class="pf-badge" href="{{ (index site.Params.socialIcons 1).url }}" target="_blank" rel="noopener"><span class="pf-dot"></span>{{ . }}</a>{{ end }}
-  <h1>Hola, soy Xavi 👋</h1>
+  <h1>{{ i18n "portfolioHello" }}</h1>
   <p class="pf-role">{{ $d.role }} · {{ $d.location }}</p>
   <p>{{ $d.intro }}</p>
   <p class="pf-cta pf-links">
@@ -13,14 +14,14 @@
   </p>
 </section>
 
-<nav class="pf-subnav" aria-label="Secciones">
-  <a href="#experiencia">Experiencia</a>
-  <a href="#proyectos">Proyectos</a>
-  <a href="#sobre-mi">Sobre mí</a>
+<nav class="pf-subnav" aria-label="{{ i18n "portfolioSections" }}">
+  <a href="#experiencia">{{ i18n "portfolioExperience" }}</a>
+  <a href="#proyectos">{{ i18n "portfolioProjects" }}</a>
+  <a href="#sobre-mi">{{ i18n "portfolioAbout" }}</a>
 </nav>
 
 <section id="experiencia" class="pf-section">
-  <h2>Experiencia laboral</h2>
+  <h2>{{ i18n "portfolioWork" }}</h2>
   <ol class="pf-exp">
     {{- range $i, $e := $d.experience }}
     <li>
@@ -34,7 +35,7 @@
     {{- end }}
   </ol>
   <details class="pf-earlier">
-    <summary>Trayectoria anterior (prevención de riesgos laborales)</summary>
+    <summary>{{ i18n "portfolioEarlier" }}</summary>
     <ol class="pf-exp">
       {{- range $i, $e := $d.earlier }}
       <li>
@@ -51,7 +52,7 @@
 </section>
 
 <section id="proyectos" class="pf-section">
-  <h2>Proyectos</h2>
+  <h2>{{ i18n "portfolioProjects" }}</h2>
   <div class="pf-grid">
     {{- range $d.projects }}
     <article class="pf-card">
@@ -68,9 +69,9 @@
 </section>
 
 <section id="sobre-mi" class="pf-section">
-  <h2>Sobre mí</h2>
+  <h2>{{ i18n "portfolioAbout" }}</h2>
   {{ .Content }}
-  <h3>Formación y certificaciones</h3>
+  <h3>{{ i18n "portfolioCerts" }}</h3>
   <ul>{{ range $d.certs }}<li>{{ . }}</li>{{ end }}</ul>
 </section>
 {{- end }}

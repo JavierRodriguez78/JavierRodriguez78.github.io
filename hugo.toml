@@ -1,6 +1,7 @@
 baseURL = "https://javier-rodriguez.com/"
 locale = "es-ES"
 defaultContentLanguage = "es"
+defaultContentLanguageInSubdir = false
 title = "Javier Rodríguez"
 theme = "PaperMod"
 publishDir = "docs"
@@ -100,7 +101,7 @@ ignoreLogs = ["warning-goldmark-raw-html"]
 
   # Enlaces del pie: política de cookies y reapertura del banner de consentimiento
   [params.footer]
-    text = '<a href="/cookies/">Privacidad y cookies</a> · <a href="#" data-cookie-settings>Configurar cookies</a> · <a href="https://javier-rodriguez.com/sitemap.xml">RSS</a>'
+    text = '<a href="/cookies/">Privacidad y cookies</a> · <a href="#" data-cookie-settings>Configurar cookies</a> · <a href="/index.xml">RSS</a>'
 
   [params.assets]
     disableHLJS = true
@@ -156,31 +157,97 @@ ignoreLogs = ["warning-goldmark-raw-html"]
     minMatchCharLength = 0
     keys = ["title", "permalink", "summary", "content"]
 
-[menu]
-  [[menu.main]]
+[languages.es]
+  locale = "es-ES"
+  label = "Español"
+  weight = 1
+
+[languages.en]
+  locale = "en-GB"
+  label = "English"
+  weight = 2
+
+  [languages.en.params]
+    description = "Xavi Rodríguez's blog about DevOps, homelab, software development and retrocomputing."
+    keywords = ["DevOps", "homelab", "Raspberry Pi", "Docker", "PHP", "Laravel", "retrocomputing", "blog"]
+    DateFormat = "2 January 2006"
+
+  [languages.en.params.homeInfoParams]
+    Title = "Hi, I'm Xavi 👋"
+    Content = "Software developer, geek and father. I write about DevOps, homelab, software development and retrocomputing."
+
+  [languages.en.params.footer]
+    text = '<a href="/en/cookies/">Privacy and cookies</a> · <a href="#" data-cookie-settings>Cookie settings</a> · <a href="/en/index.xml">RSS</a>'
+
+  [languages.en.params.editPost]
+    Text = "Suggest changes"
+
+  [[languages.en.params.socialIcons]]
+    name = "github"
+    url = "https://github.com/JavierRodriguez78"
+  [[languages.en.params.socialIcons]]
+    name = "linkedin"
+    url = "https://www.linkedin.com/in/javier-rodriguez-soler-ba466031/"
+  [[languages.en.params.socialIcons]]
+    name = "x"
+    url = "https://twitter.com/jaroso78_11"
+  [[languages.en.params.socialIcons]]
+    name = "email"
+    url = "mailto:email@javier-rodriguez.com"
+  [[languages.en.params.socialIcons]]
+    name = "rss"
+    url = "/en/index.xml"
+
+  [[languages.es.menus.main]]
     identifier = "posts"
     name = "Blog"
     url = "/post/"
     weight = 40
-  [[menu.main]]
+  [[languages.es.menus.main]]
     identifier = "tags"
     name = "Tags"
     url = "/tags/"
     weight = 50
-  [[menu.main]]
+  [[languages.es.menus.main]]
     identifier = "series"
     name = "Series"
     url = "/series/"
     weight = 60
-  [[menu.main]]
+  [[languages.es.menus.main]]
     identifier = "about"
     name = "Sobre mí"
     url = "/about/"
     weight = 65
-  [[menu.main]]
+  [[languages.es.menus.main]]
     identifier = "search"
     name = "Buscar"   # se muestra como lupa (CSS en portfolio.css)
     url = "/search/"
+    weight = 70
+
+  [[languages.en.menus.main]]
+    identifier = "posts"
+    name = "Blog"
+    url = "post/"
+    weight = 40
+  [[languages.en.menus.main]]
+    identifier = "tags"
+    name = "Tags"
+    url = "tags/"
+    weight = 50
+  [[languages.en.menus.main]]
+    identifier = "series"
+    name = "Series"
+    url = "series/"
+    weight = 60
+  [[languages.en.menus.main]]
+    identifier = "about"
+    name = "About me"
+    url = "about/"
+    weight = 65
+  [[languages.en.menus.main]]
+    identifier = "search"
+    name = "Search"   # se muestra como lupa (CSS en portfolio.css)
+    url = "search/"
     weight = 70
 
 [markup]
