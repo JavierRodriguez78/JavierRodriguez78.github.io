@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="559" viewBox="0 0 720 559" role="img" aria-labelledby="title desc">
+<title id="title">Three checks, one request</title>
+<desc id="desc">Authentication, authorisation and throttling guards can return 401, 403 and 429 respectively or allow the controller to continue.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L9 5L1 9Z" fill="#435675"/></marker><style>
+text {font-family:system-ui,"DejaVu Sans",sans-serif;fill:#15243b}
+.eyebrow {font-size:15px;font-weight:750;letter-spacing:1.9px;fill:#41516a}
+.heading {font-size:29px;font-weight:750;letter-spacing:-.7px}
+.node {font-size:19px;font-weight:750}
+.detail {font-size:16px;fill:#344861}
+.small {font-size:14px;fill:#344861}
+.status {font-size:18px;font-weight:750}
+.flow {stroke:#435675;stroke-width:2;fill:none;marker-end:url(#arrow)}
+</style></defs>
+<rect x="1" y="1" width="718" height="557" rx="24" fill="#f3f6fb" stroke="#d4ddea"/>
+<text x="34" y="37" class="eyebrow" text-anchor="start">XTASKJS · VII</text>
+<text x="34" y="76" class="heading" text-anchor="start">Three checks, one request</text>
+<rect x="176" y="102" width="368" height="54" rx="13" fill="#eaf0fb" stroke="#a9bddb"/><text x="360" y="135" class="node" text-anchor="middle">HTTP request · Bearer token</text><path d="M360 156V180" class="flow"/><rect x="32" y="182" width="656" height="250" rx="17" fill="#eaf0fb" stroke="#c6d3e6"/><text x="52" y="211" class="eyebrow" text-anchor="start">XTASKJS GUARDS · RESPONSIBILITIES</text><rect x="48" y="224" width="624" height="58" rx="13" fill="#fff" stroke="#a9bddb"/><text x="62" y="247" class="node" text-anchor="start">Authentication</text><text x="62" y="268" class="small" text-anchor="start">@Authenticated / @Auth</text><text x="353" y="258" class="detail" text-anchor="middle">Who is it?</text><rect x="576" y="234" width="80" height="38" rx="9" fill="#fff1e8" stroke="#d6b38d"/><text x="616" y="259" class="status" text-anchor="middle">401</text><rect x="48" y="289" width="624" height="58" rx="13" fill="#fff" stroke="#a9bddb"/><text x="62" y="312" class="node" text-anchor="start">Authorisation</text><text x="62" y="333" class="small" text-anchor="start">@Roles</text><text x="353" y="323" class="detail" text-anchor="middle">Are they allowed?</text><rect x="576" y="299" width="80" height="38" rx="9" fill="#fff1e8" stroke="#d6b38d"/><text x="616" y="324" class="status" text-anchor="middle">403</text><rect x="48" y="354" width="624" height="58" rx="13" fill="#fff" stroke="#a9bddb"/><text x="62" y="377" class="node" text-anchor="start">Throttling</text><text x="62" y="398" class="small" text-anchor="start">@Throttle</text><text x="353" y="388" class="detail" text-anchor="middle">Over the limit?</text><rect x="576" y="364" width="80" height="38" rx="9" fill="#fff1e8" stroke="#d6b38d"/><text x="616" y="389" class="status" text-anchor="middle">429</text><path d="M360 432V455" class="flow"/><rect x="148" y="457" width="424" height="56" rx="13" fill="#e0f0e9" stroke="#8eb7a7"/><text x="360" y="491" class="node" text-anchor="middle">Controller → orders summary</text><text x="360" y="539" class="small" text-anchor="middle">Conceptual diagram: does not prescribe guard order.</text>
+</svg>
