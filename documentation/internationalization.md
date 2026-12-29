@@ -35,11 +35,11 @@ share static assets and the same consent decision on the same origin.
   terminology, claims, legal/privacy wording and assets before approval.
 - Never overwrite a translator's unreviewed changes or auto-merge.
 
-## Initial rollout status
+## Rollout status
 
-This first draft adds the multilingual infrastructure, standalone pages,
-portfolio and four complete 2021 article translations. The remaining six
-2020 articles, homelab article and six xTaskJS articles are tracked in issues
-#5 and #6; translations and any diagram localisation must be completed and
-reviewed before releasing the complete English blog. Spanish posts without
-translations continue to have a language switch to the English homepage.
+The stacked PRs cover all 17 historical articles, standalone pages, portfolio
+and four localised xTaskJS SVG diagrams and an English homelab architecture diagram. The
+historical product screenshots remain shared original illustrations; their
+surrounding text and alternative text are translated. Existing Spanish paths
+and aliases remain unchanged. Review all translations before merging, in
+dependency order. The optional AI-assisted workflow is not enabled.

@@ -52,7 +52,7 @@ projects:
     links:
       - { name: "Website", icon: "web", url: "https://xtaskjs.io/" }
       - { name: "Code", icon: "github", url: "https://github.com/xtaskjs" }
-      - { name: "Series (Spanish)", icon: "post", url: "/post/2026-11-15-xtaskjs-01-por-que-un-framework-propio/" }
+      - { name: "Series", icon: "post", url: "/en/post/2026-11-15-xtaskjs-01-por-que-un-framework-propio/" }
   - title: "Skeletor TypeScript DDD"
     tags: ["TypeScript", "DDD", "Architecture"]
     description: "TypeScript project skeleton with Domain-Driven Design, DI and TypeORM."
