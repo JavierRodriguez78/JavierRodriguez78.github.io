@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="555" viewBox="0 0 720 555" role="img" aria-labelledby="title desc">
+<title id="title">El mismo servicio, dos entornos</title>
+<desc id="desc">La misma clase SummaryService utiliza el lector real de la proyección en la aplicación o un doble en memoria en un módulo de testing.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L9 5L1 9Z" fill="#435675"/></marker><style>
+text {font-family:system-ui,"DejaVu Sans",sans-serif;fill:#15243b}
+.eyebrow {font-size:15px;font-weight:750;letter-spacing:1.55px;fill:#41516a}
+.heading {font-size:29px;font-weight:750;letter-spacing:-.7px}
+.node {font-size:19px;font-weight:750}
+.detail {font-size:16px;fill:#344861}
+.small {font-size:14px;fill:#344861}
+.code {font-family:"DejaVu Sans Mono",monospace;font-size:15px;fill:#344861}
+.metric {font-size:48px;font-weight:750;fill:#17644e}
+.good {font-size:19px;font-weight:750;fill:#17644e}
+.flow {stroke:#435675;stroke-width:2;fill:none;marker-end:url(#arrow)}
+</style></defs>
+<rect x="1" y="1" width="718" height="553" rx="24" fill="#f3f6fb" stroke="#d4ddea"/>
+<text x="34" y="37" class="eyebrow" text-anchor="start">XTASKJS · VIII</text>
+<text x="34" y="76" class="heading" text-anchor="start">El mismo servicio, dos entornos</text>
+<rect x="34" y="110" width="316" height="348" rx="17" fill="#eaf0fb" stroke="#c6d3e6"/><rect x="370" y="110" width="316" height="348" rx="17" fill="#e0f0e9" stroke="#8eb7a7"/><text x="52" y="142" class="eyebrow" text-anchor="start">APLICACIÓN</text><text x="388" y="142" class="eyebrow" text-anchor="start">RUNTIME DE TESTING</text><rect x="52" y="163" width="280" height="65" rx="13" fill="#fff" stroke="#a9bddb"/><text x="192" y="190" class="node" text-anchor="middle">Petición HTTP</text><text x="192" y="212" class="small" text-anchor="middle">Adaptador y guards</text><rect x="388" y="163" width="280" height="65" rx="13" fill="#fff" stroke="#a9bddb"/><text x="528" y="190" class="detail" text-anchor="middle">Test.createTestingModule</text><text x="528" y="212" class="small" text-anchor="middle">compile() + override</text><path d="M192 228V246" class="flow"/><path d="M528 228V246" class="flow"/><rect x="52" y="248" width="280" height="65" rx="13" fill="#fff" stroke="#a9bddb"/><text x="192" y="275" class="node" text-anchor="middle">SummaryService</text><text x="192" y="297" class="small" text-anchor="middle">Servicio real</text><rect x="388" y="248" width="280" height="65" rx="13" fill="#fff" stroke="#a9bddb"/><text x="528" y="275" class="node" text-anchor="middle">SummaryService</text><text x="528" y="297" class="small" text-anchor="middle">Mismo código</text><path d="M192 313V332" class="flow"/><path d="M528 313V332" class="flow"/><rect x="52" y="334" width="280" height="65" rx="13" fill="#fff" stroke="#a9bddb"/><text x="192" y="361" class="node" text-anchor="middle">Lector de proyección</text><text x="192" y="383" class="small" text-anchor="middle">Persistencia real</text><rect x="388" y="334" width="280" height="65" rx="13" fill="#fff" stroke="#a9bddb"/><text x="528" y="361" class="node" text-anchor="middle">Lector sustituido</text><text x="528" y="383" class="small" text-anchor="middle">Fixture / doble en memoria</text><text x="192" y="433" class="small" text-anchor="middle">Integración con infraestructura</text><text x="528" y="433" class="small" text-anchor="middle">Sin arrancar servidor HTTP</text><rect x="34" y="477" width="652" height="57" rx="13" fill="#fff" stroke="#a9bddb"/><text x="360" y="512" class="detail" text-anchor="middle">Cambio la dependencia, no el servicio que pruebo.</text>
+</svg>

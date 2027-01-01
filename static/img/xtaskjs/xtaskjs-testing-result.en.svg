@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="519" viewBox="0 0 720 519" role="img" aria-labelledby="title desc">
+<title id="title">Actual test run results</title>
+<desc id="desc">Result of running four tests locally with Node.js 24.24.0: four passed and none failed, skipped or cancelled.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L9 5L1 9Z" fill="#435675"/></marker><style>
+text {font-family:system-ui,"DejaVu Sans",sans-serif;fill:#15243b}
+.eyebrow {font-size:15px;font-weight:750;letter-spacing:1.55px;fill:#41516a}
+.heading {font-size:29px;font-weight:750;letter-spacing:-.7px}
+.node {font-size:19px;font-weight:750}
+.detail {font-size:16px;fill:#344861}
+.small {font-size:14px;fill:#344861}
+.code {font-family:"DejaVu Sans Mono",monospace;font-size:15px;fill:#344861}
+.metric {font-size:48px;font-weight:750;fill:#17644e}
+.good {font-size:19px;font-weight:750;fill:#17644e}
+.flow {stroke:#435675;stroke-width:2;fill:none;marker-end:url(#arrow)}
+</style></defs>
+<rect x="1" y="1" width="718" height="517" rx="24" fill="#f3f6fb" stroke="#d4ddea"/>
+<text x="34" y="37" class="eyebrow" text-anchor="start">XTASKJS · VIII</text>
+<text x="34" y="76" class="heading" text-anchor="start">Actual test run results</text>
+<text x="34" y="108" class="small" text-anchor="start">Node.js 24.24.0 · @xtaskjs/core 1.1.0 · @xtaskjs/testing 1.0.19</text><rect x="34" y="129" width="316" height="102" rx="13" fill="#e0f0e9" stroke="#8eb7a7"/><rect x="370" y="129" width="316" height="102" rx="13" fill="#fff" stroke="#a9bddb"/><text x="57" y="191" class="metric" text-anchor="start">4</text><text x="113" y="169" class="node" text-anchor="start">Tests passed</text><text x="113" y="195" class="detail" text-anchor="start">4 executed</text><text x="393" y="191" class="metric" text-anchor="start">0</text><text x="449" y="169" class="node" text-anchor="start">Failures</text><text x="449" y="195" class="small" text-anchor="start">0 skipped · 0 cancelled</text><rect x="34" y="249" width="652" height="218" rx="13" fill="#fff" stroke="#a9bddb"/><text x="57" y="292" class="good" text-anchor="start">✓</text><text x="88" y="292" class="detail" text-anchor="start">Reads the daily summary from the projection</text><text x="650" y="292" class="good" text-anchor="end">PASS</text><path d="M52 313H668" stroke="#d4ddea"/><text x="57" y="339" class="good" text-anchor="start">✓</text><text x="88" y="339" class="detail" text-anchor="start">Does not turn a failure into an empty summary</text><text x="650" y="339" class="good" text-anchor="end">PASS</text><path d="M52 360H668" stroke="#d4ddea"/><text x="57" y="386" class="good" text-anchor="start">✓</text><text x="88" y="386" class="detail" text-anchor="start">Isolates modules and runs lifecycle hooks</text><text x="650" y="386" class="good" text-anchor="end">PASS</text><path d="M52 407H668" stroke="#d4ddea"/><text x="57" y="433" class="good" text-anchor="start">✓</text><text x="88" y="433" class="detail" text-anchor="start">Builds a reader from an injected fixture</text><text x="650" y="433" class="good" text-anchor="end">PASS</text><text x="360" y="497" class="small" text-anchor="middle">Summary of the orders-summary.spec.ts run</text>
+</svg>
